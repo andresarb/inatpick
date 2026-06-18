@@ -70,13 +70,13 @@ inat_metadata(obs, path = file.path("drosera_photos", "metadata.csv"))
 - `licensed` — if `TRUE`, return only CC-licensed observations (optional)
 
 ### `inat_download()`
-- `out_dir` — output folder for photos and metadata
+- `out_dir` — output folder for photos and metadata (required)
 - `size` — photo resolution: `"square"` (75px), `"small"` (240px), `"medium"` (500px), `"large"` (1024px, default), or `"original"` (full resolution). For research use `"large"` or `"original"`; for quick previews use `"small"` or `"medium"`. Size is appended to the filename (e.g. `obs123_456_large.jpg`).
 - `metadata` — if `TRUE` (default), saves `metadata.csv` to `out_dir` automatically
 - `overwrite` — re-download existing files (default `FALSE`)
 
 ### `inat_metadata()`
-- `path` — output CSV file path
+- `path` — output CSV file path (required)
 - `extra_cols` — additional columns from the API response to include
 
 ## Finding IDs

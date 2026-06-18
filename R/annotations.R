@@ -5,6 +5,9 @@
 #' with [inat_fetch()].
 #'
 #' @format A data frame with columns `label`, `term_id`, `term_value_id`.
+#' @return A data frame with 20 rows and 3 columns (`label`, `term_id`,
+#'   `term_value_id`) listing all supported annotation labels and their
+#'   corresponding iNaturalist API term and term-value IDs.
 #' @export
 inat_annotations <- data.frame(
   label = c(
@@ -22,14 +25,14 @@ inat_annotations <- data.frame(
   term_id = c(
     12, 12, 12, 12,
     36, 36, 36, 36,
-     1,  1,  1,  1,  1,  1,  1,  1,
-     9,  9,
+    1,  1,  1,  1,  1,  1,  1,  1,
+    9,  9,
     17, 17
   ),
   term_value_id = c(
     13, 14, 15, 21,
     37, 38, 39, 40,
-     2,  8,  6,  4,  7,  5,  3, 16,
+    2,  8,  6,  4,  7,  5,  3, 16,
     10, 11,
     18, 19
   ),

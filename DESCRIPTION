@@ -1,12 +1,13 @@
 Package: inatpick
-Title: Download Photos and Metadata from iNaturalist
-Version: 0.2.1
+Title: Download Photos and Metadata from 'iNaturalist'
+Version: 0.2.2
 Authors@R: 
     person("Andrés", "Romero-Bravo", email = "aromerobravo@gmail.com", role = c("aut", "cre"))
-Description: A lightweight interface to the iNaturalist API for downloading
+Description: A lightweight interface to the 'iNaturalist' API
+    (<https://www.inaturalist.org/pages/api+reference>) for downloading
     observation photos and exporting metadata to CSV. Supports filtering by
     taxon, place, user, and annotation. Note that downloaded photos retain
-    their original licenses as set by iNaturalist observers; users are
+    their original licenses as set by 'iNaturalist' observers; users are
     responsible for respecting these licenses.
 License: MIT + file LICENSE
 Encoding: UTF-8

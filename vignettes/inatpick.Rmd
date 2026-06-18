@@ -78,8 +78,10 @@ nrow(obs)  # how many unique observations?
 
 ### Step 3 — Download photos and metadata
 
-By default, `inat_download()` saves both photos and a `metadata.csv` to
-the same output folder. The `size` argument controls resolution:
+`inat_download()` requires an `out_dir` — here we use a folder in the
+working directory, but `tempdir()` works too for a temporary location.
+By default it also saves a `metadata.csv` to the same folder. The `size`
+argument controls resolution:
 
 | Size | Resolution | Best for |
 |---|---|---|

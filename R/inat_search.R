@@ -66,9 +66,9 @@ inat_search_taxon <- function(name, rank = NULL, n = 10) {
     }
   }
   
-  cat("Use the 'id' column value in inat_fetch(taxon_id = ...).\n\n")
+  message("Use the 'id' column value in inat_fetch(taxon_id = ...).")
   if (is.null(rank))
-    cat("Tip: use the 'rank' argument to filter by taxonomic level for fewer, more accurate results.\n\n")
+    message("Tip: use the 'rank' argument to filter by taxonomic level for fewer, more accurate results.")
   out
 }
 
@@ -120,6 +120,6 @@ inat_search_place <- function(name, n = 10) {
       results$place_type else NA_integer_,
     stringsAsFactors = FALSE
   )
-  cat("Use the 'id' column value in inat_fetch(place_id = ...).\n\n")
+  message("Use the 'id' column value in inat_fetch(place_id = ...).")
   out
 }

@@ -5,7 +5,9 @@
 #'
 #' @param obs Data frame returned by [inat_fetch()].
 #' @param out_dir Character. Directory to save images and metadata. Created if
-#'   it does not exist. Default `"inat_photos"`.
+#'   it does not exist. There is no default: you must specify a path, e.g.
+#'   a folder in your working directory or `tempdir()` for a temporary
+#'   location.
 #' @param size Character. Photo size: `"square"` (75px), `"small"` (240px),
 #'   `"medium"` (500px), `"large"` (1024px), or `"original"`. Default
 #'   `"large"`. The size is appended to the filename (e.g.
@@ -24,20 +26,22 @@
 #'                   user_login = "someuser")
 #'
 #' # Download photos and save metadata.csv to the same folder
-#' inat_download(obs, out_dir = "my_photos")
+#' inat_download(obs, out_dir = file.path(tempdir(), "my_photos"))
 #'
 #' # Download photos only, no metadata
-#' inat_download(obs, out_dir = "my_photos", metadata = FALSE)
+#' inat_download(obs, out_dir = file.path(tempdir(), "my_photos"),
+#'               metadata = FALSE)
 #' }
 #'
 #' @export
 inat_download <- function(obs,
-                          out_dir   = "inat_photos",
+                          out_dir,
                           size      = "large",
                           metadata  = TRUE,
                           overwrite = FALSE,
                           verbose   = TRUE) {
   
+  stopifnot(is.character(out_dir), length(out_dir) == 1)
   size <- match.arg(size, c("square", "small", "medium", "large", "original"))
   
   if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)

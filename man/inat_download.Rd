@@ -6,7 +6,7 @@
 \usage{
 inat_download(
   obs,
-  out_dir = "inat_photos",
+  out_dir,
   size = "large",
   metadata = TRUE,
   overwrite = FALSE,
@@ -17,7 +17,9 @@ inat_download(
 \item{obs}{Data frame returned by \code{\link[=inat_fetch]{inat_fetch()}}.}
 
 \item{out_dir}{Character. Directory to save images and metadata. Created if
-it does not exist. Default \code{"inat_photos"}.}
+it does not exist. There is no default: you must specify a path, e.g.
+a folder in your working directory or \code{tempdir()} for a temporary
+location.}
 
 \item{size}{Character. Photo size: \code{"square"} (75px), \code{"small"} (240px),
 \code{"medium"} (500px), \code{"large"} (1024px), or \code{"original"}. Default
@@ -45,10 +47,11 @@ obs <- inat_fetch(taxon_id = 488444, place_id = 6783,
                   user_login = "someuser")
 
 # Download photos and save metadata.csv to the same folder
-inat_download(obs, out_dir = "my_photos")
+inat_download(obs, out_dir = file.path(tempdir(), "my_photos"))
 
 # Download photos only, no metadata
-inat_download(obs, out_dir = "my_photos", metadata = FALSE)
+inat_download(obs, out_dir = file.path(tempdir(), "my_photos"),
+              metadata = FALSE)
 }
 
 }

@@ -1,3 +1,17 @@
+# inatpick 0.2.2
+
+## CRAN feedback fixes
+- Quoted 'iNaturalist' and 'API' per CRAN formatting requirements in
+  DESCRIPTION
+- Added API web reference to DESCRIPTION
+- Added missing `\value` documentation to `inat_annotations`
+- Replaced unconditional `cat()` calls with `message()` (suppressible via
+  `suppressMessages()`) in `inat_fetch()` and `inat_search_taxon()` /
+  `inat_search_place()`
+- Removed default `out_dir` / `path` arguments from `inat_download()` and
+  `inat_metadata()` since they wrote to the working directory by default;
+  these must now be specified explicitly (CRAN policy)
+
 # inatpick 0.2.1
 
 ## Bug fixes

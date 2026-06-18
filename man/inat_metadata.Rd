@@ -4,13 +4,15 @@
 \alias{inat_metadata}
 \title{Export observation metadata to CSV}
 \usage{
-inat_metadata(obs, path = "inat_metadata.csv", extra_cols = NULL)
+inat_metadata(obs, path, extra_cols = NULL)
 }
 \arguments{
 \item{obs}{Data frame returned by \code{\link[=inat_fetch]{inat_fetch()}}.}
 
-\item{path}{Character. Output CSV file path. Default \code{"inat_metadata.csv"}.
-To save alongside downloaded photos, use
+\item{path}{Character. Output CSV file path. There is no default: you
+must specify a path, e.g. a file in your working directory or
+\code{tempfile(fileext = ".csv")} for a temporary location. To save
+alongside downloaded photos, use
 \code{path = file.path(out_dir, "metadata.csv")}.}
 
 \item{extra_cols}{Character vector of additional column names from \code{obs} to
@@ -35,8 +37,8 @@ obs <- inat_fetch(taxon_id = 488444, place_id = 6783,
                   user_login = "someuser")
 
 # Save photos and metadata to the same folder
-inat_download(obs, out_dir = "my_photos")
-inat_metadata(obs, path = file.path("my_photos", "metadata.csv"))
+inat_download(obs, out_dir = file.path(tempdir(), "my_photos"))
+inat_metadata(obs, path = file.path(tempdir(), "my_photos", "metadata.csv"))
 }
 
 }

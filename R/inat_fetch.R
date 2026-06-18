@@ -74,8 +74,10 @@ inat_fetch <- function(taxon_id,
       )
     })
     obs <- dplyr::bind_rows(results) |> dplyr::distinct(.data$id, .keep_all = TRUE)
-    cat("Fetched ", nrow(obs), " unique observations across ", length(annotation),
-        " annotations. Pass the result to inat_download() to save photos and metadata.\n", sep = "")
+    if (verbose) {
+      message("Fetched ", nrow(obs), " unique observations across ", length(annotation),
+              " annotations. Pass the result to inat_download() to save photos and metadata.")
+    }
     return(obs)
   }
   
@@ -129,7 +131,8 @@ inat_fetch <- function(taxon_id,
   }
   
   obs <- dplyr::bind_rows(all_results)
-  cat("Fetched ", total, " observations. Pass the result to inat_download() to save photos and metadata.\n",
-      sep = "")
+  if (verbose) {
+    message("Fetched ", total, " observations. Pass the result to inat_download() to save photos and metadata.")
+  }
   obs
 }

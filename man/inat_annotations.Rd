@@ -9,6 +9,11 @@ A data frame with columns \code{label}, \code{term_id}, \code{term_value_id}.
 \usage{
 inat_annotations
 }
+\value{
+A data frame with 20 rows and 3 columns (\code{label}, \code{term_id},
+\code{term_value_id}) listing all supported annotation labels and their
+corresponding iNaturalist API term and term-value IDs.
+}
 \description{
 A named lookup table for human-readable annotation labels and their
 corresponding iNaturalist \code{term_id} and \code{term_value_id} pairs, for use
