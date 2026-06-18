@@ -18,7 +18,7 @@ optionally saves observation metadata to a CSV file in the same folder."><!-- ma
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">inatpick</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
       </span>
     </div>
 
@@ -60,7 +60,7 @@ optionally saves observation metadata to a CSV file in the same folder.</p>
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">inat_download</span><span class="op">(</span></span>
 <span>  <span class="va">obs</span>,</span>
-<span>  out_dir <span class="op">=</span> <span class="st">"inat_photos"</span>,</span>
+<span>  <span class="va">out_dir</span>,</span>
 <span>  size <span class="op">=</span> <span class="st">"large"</span>,</span>
 <span>  metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  overwrite <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -78,7 +78,9 @@ optionally saves observation metadata to a CSV file in the same folder.</p>
 
 <dt id="arg-out-dir">out_dir<a class="anchor" aria-label="anchor" href="#arg-out-dir"></a></dt>
 <dd><p>Character. Directory to save images and metadata. Created if
-it does not exist. Default <code>"inat_photos"</code>.</p></dd>
+it does not exist. There is no default: you must specify a path, e.g.
+a folder in your working directory or <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code> for a temporary
+location.</p></dd>
 
 
 <dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
@@ -114,10 +116,11 @@ it does not exist. Default <code>"inat_photos"</code>.</p></dd>
 <span class="r-in"><span>                  user_login <span class="op">=</span> <span class="st">"someuser"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download photos and save metadata.csv to the same folder</span></span></span>
-<span class="r-in"><span><span class="fu">inat_download</span><span class="op">(</span><span class="va">obs</span>, out_dir <span class="op">=</span> <span class="st">"my_photos"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">inat_download</span><span class="op">(</span><span class="va">obs</span>, out_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"my_photos"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download photos only, no metadata</span></span></span>
-<span class="r-in"><span><span class="fu">inat_download</span><span class="op">(</span><span class="va">obs</span>, out_dir <span class="op">=</span> <span class="st">"my_photos"</span>, metadata <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">inat_download</span><span class="op">(</span><span class="va">obs</span>, out_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"my_photos"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>              metadata <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

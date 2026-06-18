@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">inatpick</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
       </span>
     </div>
 
@@ -158,9 +158,11 @@ combined automatically, with duplicates removed:</p>
 <div class="section level3">
 <h3 id="step-3-download-photos-and-metadata">Step 3 — Download photos and metadata<a class="anchor" aria-label="anchor" href="#step-3-download-photos-and-metadata"></a>
 </h3>
-<p>By default, <code><a href="../reference/inat_download.html">inat_download()</a></code> saves both photos and a
-<code>metadata.csv</code> to the same output folder. The
-<code>size</code> argument controls resolution:</p>
+<p><code><a href="../reference/inat_download.html">inat_download()</a></code> requires an <code>out_dir</code> — here
+we use a folder in the working directory, but <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>
+works too for a temporary location. By default it also saves a
+<code>metadata.csv</code> to the same folder. The <code>size</code>
+argument controls resolution:</p>
 <table class="table">
 <thead><tr class="header">
 <th>Size</th>

@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">inatpick</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.2.2</span>
       </span>
     </div>
 
@@ -50,6 +50,19 @@
       <small>Source: <a href="https://github.com/andresarb/inatpick/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.2.2" id="inatpick-022">inatpick 0.2.2<a class="anchor" aria-label="anchor" href="#inatpick-022"></a></h2>
+<div class="section level3">
+<h3 id="cran-feedback-fixes-0-2-2">CRAN feedback fixes<a class="anchor" aria-label="anchor" href="#cran-feedback-fixes-0-2-2"></a></h3>
+<ul><li>Quoted ‘iNaturalist’ and ‘API’ per CRAN formatting requirements in DESCRIPTION</li>
+<li>Added API web reference to DESCRIPTION</li>
+<li>Added missing <code>\value</code> documentation to <code>inat_annotations</code>
+</li>
+<li>Replaced unconditional <code><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat()</a></code> calls with <code><a href="https://rdrr.io/r/base/message.html" class="external-link">message()</a></code> (suppressible via <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages()</a></code>) in <code><a href="../reference/inat_fetch.html">inat_fetch()</a></code> and <code><a href="../reference/inat_search_taxon.html">inat_search_taxon()</a></code> / <code><a href="../reference/inat_search_place.html">inat_search_place()</a></code>
+</li>
+<li>Removed default <code>out_dir</code> / <code>path</code> arguments from <code><a href="../reference/inat_download.html">inat_download()</a></code> and <code><a href="../reference/inat_metadata.html">inat_metadata()</a></code> since they wrote to the working directory by default; these must now be specified explicitly (CRAN policy)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.2.1" id="inatpick-021">inatpick 0.2.1<a class="anchor" aria-label="anchor" href="#inatpick-021"></a></h2>
 <div class="section level3">
