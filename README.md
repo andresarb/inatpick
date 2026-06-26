@@ -1,7 +1,8 @@
 # inatpick
+[![CRAN status](https://www.r-pkg.org/badges/version/inatpick)](https://CRAN.R-project.org/package=inatpick)
+[![](https://cranlogs.r-pkg.org/badges/inatpick)](https://cran.r-project.org/package=inatpick)
 
 An R package for downloading photos and metadata from [iNaturalist](https://www.inaturalist.org) via its API. Supports filtering by taxon, place, user, and annotation.
-
 ## Installation
 
 ```r
